@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodbot</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%234df0cf%22/><circle cx=%2236%22 cy=%2246%22 r=%226%22 fill=%22%23041%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-mode="helpful">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <span class="mark">Moodbot</span>
+    <nav class="modes" role="radiogroup" aria-label="Personality">
+      <button role="radio" aria-checked="false" data-mode="sad" style="--c:#8fa8ff"><i class="dot"></i>Sad</button>
+      <button role="radio" aria-checked="false" data-mode="sarcastic" style="--c:#e87dff"><i class="dot"></i>Sarcastic</button>
+      <button role="radio" aria-checked="false" data-mode="funny" style="--c:#ffc83d"><i class="dot"></i>Funny</button>
+      <button role="radio" aria-checked="true" data-mode="helpful" style="--c:#4df0cf"><i class="dot"></i>Helpful</button>
+    </nav>
+    <button id="hist-btn" class="ghost" aria-expanded="false" aria-controls="drawer">History</button>
+  </header>
+
+  <div id="orbspace" aria-hidden="true"></div>
+
+  <main class="voice">
+    <p id="you" class="you"></p>
+    <div id="say" class="say l" aria-live="polite"></div>
+  </main>
+
+  <form id="form" class="composer">
+    <input id="input" autocomplete="off" maxlength="2000" aria-label="Your message">
+    <button type="submit" id="send" aria-label="Send message">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </form>
+
+  <aside id="drawer" class="drawer" aria-label="Conversation history">
+    <div id="log" class="log"></div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
